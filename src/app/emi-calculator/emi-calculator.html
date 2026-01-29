@@ -1,0 +1,62 @@
+<div class="container-fluid min-vh-100 bg-light d-flex align-items-center justify-content-center">
+  <div class="card shadow-lg border-0 col-md-5 p-0 overflow-hidden">
+
+    <!-- HEADER -->
+    <div class="bg-info text-white text-center py-4">
+      <h3 class="fw-bold mb-1"> EMI Calculator</h3>
+      <small class="opacity-75">
+        Calculate your monthly loan EMI instantly
+      </small>
+    </div>
+
+    <!-- BODY -->
+    <div class="card-body p-4">
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Loan Amount (₹)</label>
+        <input
+          type="number"
+          class="form-control form-control-lg"
+          [(ngModel)]="loanAmount"
+          placeholder="e.g. 500000"
+        >
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Interest Rate (%)</label>
+        <input
+          type="number"
+          class="form-control form-control-lg"
+          [(ngModel)]="interestRate"
+          placeholder="e.g. 8.5"
+        >
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Tenure (Years)</label>
+        <input
+          type="number"
+          class="form-control form-control-lg"
+          [(ngModel)]="tenure"
+          placeholder="e.g. 5"
+        >
+      </div>
+
+      <button
+        class="btn btn-info btn-lg w-100 fw-bold mb-3"
+        (click)="calculateEMI()"
+      >
+        Calculate EMI
+      </button>
+
+      <!-- RESULT -->
+      <div *ngIf="emi" class="alert alert-success text-center rounded-3">
+        <h5 class="mb-1 fw-bold">Your Monthly EMI</h5>
+        <h3 class="fw-bold text-success">
+          ₹ {{ emi | number:'1.2-2' }}
+        </h3>
+      </div>
+
+    </div>
+  </div>
+</div>
